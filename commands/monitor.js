@@ -169,13 +169,13 @@ export async function execute(interaction) {
 	let voiceChannels;
 	if (!serverStatus) {
 		voiceChannels = [
-			{ idType: 'statusId', name: `Status: ${server.offlineIndicator}` },
-			{ idType: 'playersId', name: `Players: 0` }
+			{ idType: 'statusId', name: `Status: UNKNOWN` },
+			{ idType: 'playersId', name: `Players: 1` }
 		];
 	} else {
 		voiceChannels = [
-			{ idType: 'statusId', name: `Status: ${server.onlineIndicator}` },
-			{ idType: 'playersId', name: `Players: ${serverStatus.players.online} / ${serverStatus.players.max}` }
+			{ idType: 'statusId', name: `Status: UNKNOWN` },
+			{ idType: 'playersId', name: `Players: -1 / ???` }
 		];
 	}
 
