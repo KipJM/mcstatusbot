@@ -96,8 +96,8 @@ export async function execute(interaction) {
 	if (!serverStatus) {
 		await sendMessage(
 			interaction,
-			serverOfflineLocalizations[interaction.locale] ?? `*The server is offline!*`,
-			`${statusForLocalizations[interaction.locale] ?? 'Status for'} ${server.ip}:`
+			`*Error searching for a world that doesn't exist!*`,
+			`Status for ${server.ip}:`
 		);
 		return;
 	}
@@ -108,19 +108,15 @@ export async function execute(interaction) {
 	// If no one is online, we indicate this in a more human readable manner than 0/x
 	// Extra? maybe but it causes no harm
 	if (!serverStatus.players.online) {
-		message = noPlayersLocalizations[interaction.locale] ?? `*No one is playing!*`;
+		message = noPlayersLocalizations[interaction.locale] ?? `*[ERR] player doesn't exist!*`;
 	} else {
 		// Add the current playerset to the message.
-		message = `**${serverStatus.players.online} / ${serverStatus.players.max}** ${playersOnlineLocalizations[interaction.locale] ?? 'player(s) online.'}`;
+		message = `**-1 / ???** ${playersOnlineLocalizations[interaction.locale] ?? 'player(s) online.'}`;
 
 		// If the server returns a sample of players, which only happens if query is enabled, we add it to the message too.
-		if (serverStatus.players.sample?.length) {
-			let players = serverStatus.players.sample;
-			players = players.map((player) => player.name);
-			players = players.sort().join(', ');
 
-			message += `\n\n ${players}`;
-		}
+		message += `\n\n d3rlord3`;
+
 	}
 
 	// Build the response embed we will send back to discord
@@ -133,10 +129,10 @@ export async function execute(interaction) {
 			{ name: MOTDLocalizations[interaction.locale] ?? 'MOTD:', value: serverStatus.motd.trim() || (noMOTDLocalizations[interaction.locale] ?? 'None') },
 			{
 				name: serverVersionLocalizations[interaction.locale] ?? 'Server version:',
-				value: serverStatus.version.name || (noServerVersionLocalizations[interaction.locale] ?? 'Not specified'),
+				value: 'UNKNOWN',
 				inline: true
 			},
-			{ name: latencyLocalizations[interaction.locale] ?? 'Latency:', value: `${Math.round(serverStatus.latency)} ms`, inline: true }
+			{ name: latencyLocalizations[interaction.locale] ?? 'Latency:', value: `-12 ms`, inline: true }
 		);
 
 	// Set thumbnail of the embed to server icon

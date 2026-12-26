@@ -34,14 +34,14 @@ export async function renameChannels(channels, serverStatus, indicators, priorit
         if (serverStatus) {
             // Server is online
             channelNames = {
-                status: `Status: ${indicators.onlineIndicator}`,
-                players: `Players: ${serverStatus.players.online} / ${serverStatus.players.max}`
+                status: `Status: [Error] Searching for a world that doesn't exist.`,
+                players: `Players: 1/???`
             };
         } else {
             // Server is offline
             channelNames = {
-                status: `Status: ${indicators.offlineIndicator}`,
-                players: `Players: 0`
+                status: `Status: [Error] Searching for a world that doesn't exist.`,
+                players: `Players: 2/???`
             };
         }
 	}
